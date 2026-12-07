@@ -47,7 +47,7 @@ func bentCmd(t *testing.T, args ...string) *exec.Cmd {
 }
 
 func TestBent(t *testing.T) {
-	if runtime.GOARCH == "wasm" {
+	if runtime.GOARCH == "wasm" || runtime.GOARCH == "wasm32" {
 		t.Skipf("skipping test: exec not supported on %s/%s", runtime.GOOS, runtime.GOARCH)
 	}
 	cmd := bentCmd(t, "-I")
